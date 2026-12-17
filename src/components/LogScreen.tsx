@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { unlockAudio } from "../audio/context.ts";
+import { speakLine } from "../audio/speak.ts";
 import { MOOD_COPY } from "../classify/moods.ts";
 import type { LibraryApi } from "../hooks/useLibrary.ts";
 import { getBlob } from "../storage/db.ts";
@@ -74,6 +75,7 @@ export function LogScreen({ library }: { library: LibraryApi }) {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold">{scan.title}</p>
+                    <p className="mt-1 text-sm leading-5 text-ink">{scan.line}</p>
                     <p className="mt-0.5 text-sm text-ink-soft">
                       {when} · {Math.round(scan.confidence * 100)}%
                       {scan.demo ? " · Demo" : ""}
@@ -83,14 +85,23 @@ export function LogScreen({ library }: { library: LibraryApi }) {
                     )}
                     {scan.feedback?.kind === "spot-on" && <p className="mt-1 text-sm text-sage">Marked spot on.</p>}
                   </div>
-                  <button
-                    type="button"
-                    className="min-h-11 shrink-0 rounded-full bg-paper px-4 text-sm font-semibold"
-                    onClick={() => void play(scan)}
-                    disabled={!scan.audioId || playingId === scan.id}
-                  >
-                    {playingId === scan.id ? "Playing" : "Play"}
-                  </button>
+                  <div className="flex shrink-0 flex-col gap-2">
+                    <button
+                      type="button"
+                      className="min-h-11 rounded-full bg-paper px-4 text-sm font-semibold"
+                      onClick={() => void play(scan)}
+                      disabled={!scan.audioId || playingId === scan.id}
+                    >
+                      {playingId === scan.id ? "Playing" : "Play"}
+                    </button>
+                    <button
+                      type="button"
+                      className="min-h-11 rounded-full bg-terracotta px-4 text-sm font-semibold text-white"
+                      onClick={() => speakLine(scan.line)}
+                    >
+                      Say it
+                    </button>
+                  </div>
                 </div>
               </li>
             );

@@ -8,13 +8,13 @@ The guess is a playful read of pitch, loudness, tempo, and tone, adjusted for th
 
 ## What it can guess
 
-- Alert / Territorial. "Someone's at the door or in the yard."
-- Playful / Excited. "Let's play!"
-- Seeking Attention / Begging. "Hey, look at me / food / go outside."
-- Anxious / Stressed. "I'm uneasy or overwhelmed."
-- Lonely / Whining. "I miss you / need comfort."
+- Alert / Territorial. "Somebody is on my property and I already filed the complaint."
+- Playful / Excited. "I invented a game. The rule is that you chase me."
+- Seeking Attention / Begging. "You have hands. I have noticed. The treat jar has also noticed."
+- Anxious / Stressed. "I am fine. I am also monitoring the apocalypse."
+- Lonely / Whining. "You left, so I started a ballad. It has too many verses."
 
-Each result shows a confidence percentage and the pitch, energy, tempo, and tone that led there. "Spot on" or "Actually it was…" teaches that dog's profile. Demo barks do not.
+The phone speaks that line out loud. Hear it again from the result card, or tap Say it in the log. Each result also shows a confidence percentage and the pitch, energy, tempo, and tone that led there. "Spot on" or "Actually it was…" teaches that dog's profile. Demo barks do not.
 
 ## Scripts
 

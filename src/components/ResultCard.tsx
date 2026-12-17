@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { speakLine } from "../audio/speak.ts";
 import { MOOD_COPY } from "../classify/moods.ts";
 import { BARK_MOODS, type BarkMood } from "../classify/types.ts";
 import type { Scan } from "../storage/library.ts";
@@ -25,13 +26,13 @@ export function ResultCard({
     <article className="rounded-[28px] bg-surface px-5 py-5 shadow-[0_16px_40px_rgba(44,33,24,0.08)]">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-terracotta uppercase">Likely</p>
-          <h2 className="mt-1 font-display text-[1.7rem] leading-tight text-ink">{scan.title}</h2>
+          <p className="text-xs font-semibold tracking-[0.16em] text-terracotta uppercase">They said</p>
+          <p className="mt-1 text-sm font-semibold text-ink-soft">{scan.title}</p>
         </div>
         <p className="rounded-full bg-paper-deep px-3 py-1 text-sm font-semibold text-ink">{percent}%</p>
       </div>
-      <p className="mt-3 text-lg leading-snug text-ink">{scan.line}</p>
-      <p className="mt-1 text-sm leading-6 text-ink-soft">{scan.reason}</p>
+      <h2 className="mt-3 font-display text-[1.65rem] leading-tight text-ink">{scan.line}</h2>
+      <p className="mt-2 text-sm leading-6 text-ink-soft">{scan.reason}</p>
       <dl className="mt-4 grid grid-cols-2 gap-2">
         {chips.map(([label, value]) => (
           <div key={label} className="rounded-2xl bg-paper px-3 py-2">
@@ -40,13 +41,22 @@ export function ResultCard({
           </div>
         ))}
       </dl>
-      <button
-        type="button"
-        className="mt-4 min-h-11 w-full rounded-full border border-line bg-white text-sm font-semibold text-ink"
-        onClick={onReplay}
-      >
-        Replay clip
-      </button>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          className="min-h-11 rounded-full border border-line bg-white text-sm font-semibold text-ink"
+          onClick={onReplay}
+        >
+          Replay clip
+        </button>
+        <button
+          type="button"
+          className="min-h-11 rounded-full bg-terracotta text-sm font-semibold text-white"
+          onClick={() => speakLine(scan.line)}
+        >
+          Hear it
+        </button>
+      </div>
       {scan.feedback ? (
         <p className="mt-3 text-center text-sm text-sage">
           {scan.demo

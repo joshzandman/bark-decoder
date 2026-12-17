@@ -1,7 +1,7 @@
 import type { AcousticFeatures } from "../audio/features.ts";
 import { describeFeatures } from "./breakdown.ts";
 import { centroidSimilarity, toVector, type DogCalibration } from "./feedback.ts";
-import { MOOD_COPY } from "./moods.ts";
+import { MOOD_COPY, translationFor } from "./moods.ts";
 import { pitchRatio } from "./sizeCalibration.ts";
 import {
   BARK_MOODS,
@@ -34,7 +34,7 @@ export class HeuristicBarkClassifier implements BarkClassifier {
       confidence,
       scores,
       title: copy.title,
-      line: copy.line,
+      line: translationFor(mood, features),
       reason: close ? `${copy.reason} Could also be ${MOOD_COPY[runnerUp].title}.` : copy.reason,
       breakdown: describeFeatures(features, calibration.size),
       runnerUp: close ? runnerUp : null,

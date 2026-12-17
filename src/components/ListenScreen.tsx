@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { micProblem, startListening, type ListenHandle, type MicProblem } from "../audio/capture.ts";
 import { playSamples, unlockAudio } from "../audio/context.ts";
+import { speakLine, unlockSpeech } from "../audio/speak.ts";
 import { extractFeatures } from "../audio/features.ts";
 import { DEMO_BARKS, synthesizeDemo, type DemoBark } from "../audio/synthesize.ts";
 import { createClassifier } from "../classify/createClassifier.ts";
@@ -41,6 +42,7 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
     const features = extractFeatures(samples, sampleRate);
     const calibration = library.activeDog?.calibration ?? emptyCalibration("medium");
     const result = classifier.classify(features, calibration);
+    speakLine(result.line);
     clipRef.current = { samples, sampleRate };
     const saved = await library.record({ features, result, demo, samples, sampleRate });
     setScanId(saved.id);
@@ -62,6 +64,7 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
     }
     setScanId(null);
     setDemoOpen(false);
+    unlockSpeech();
     try {
       const handle = await startListening((samples, sampleRate) => {
         stopMic();
@@ -89,6 +92,7 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
 
   async function playDemo(id: DemoBark["id"]): Promise<void> {
     setDemoOpen(false);
+    unlockSpeech();
     stopMic();
     setPhase("idle");
     setBusy(true);
@@ -136,7 +140,7 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
       <header className="flex items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-[2rem] leading-none text-ink">Bark Decoder</h1>
-          <p className="mt-2 text-sm text-ink-soft">What that bark is likely saying.</p>
+          <p className="mt-2 text-sm text-ink-soft">Translated into English, with some attitude.</p>
         </div>
         <p className="max-w-28 rounded-full bg-surface px-3 py-2 text-right text-sm font-semibold leading-tight text-ink shadow-[0_6px_16px_rgba(44,33,24,0.05)]">
           {dogName}
