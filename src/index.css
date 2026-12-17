@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+  --color-paper: #f6f0e6;
+  --color-paper-deep: #efe4d4;
+  --color-surface: #fffbf5;
+  --color-ink: #2c2118;
+  --color-ink-soft: #6b5a4e;
+  --color-line: #e6d8c8;
+  --color-terracotta: #e07a3d;
+  --color-terracotta-deep: #c4512c;
+  --color-sage: #2f6f4e;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-paper-deep);
+  color: var(--color-ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+}
+
+.listen-live::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+  border: 2px solid rgb(224 122 61 / 45%);
+  animation: listen-ping 1.6s ease-out infinite;
+}
+
+@keyframes listen-ping {
+  0% {
+    transform: scale(0.94);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen-live::after {
+    animation: none;
+    opacity: 0.45;
+  }
+}
