@@ -14,7 +14,7 @@ The guess is a playful read of pitch, loudness, tempo, and tone, adjusted for th
 - Anxious / Stressed. "I am fine. I am also monitoring the apocalypse."
 - Lonely / Whining. "You left, so I started a ballad. It has too many verses."
 
-The phone speaks that line out loud. Hear it again from the result card, or tap Say it in the log. Each result also shows a confidence percentage and the pitch, energy, tempo, and tone that led there. "Spot on" or "Actually it was…" teaches that dog's profile. Demo barks do not.
+The phone says that line out loud in an eager cartoon-dog voice, after the bark finishes. Hear it again from the result card, or tap Say it in the log. Each result also shows a confidence percentage and the pitch, energy, tempo, and tone that led there. "Spot on" or "Actually it was…" teaches that dog's profile. Demo barks do not.
 
 ## Scripts
 

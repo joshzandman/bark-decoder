@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { micProblem, startListening, type ListenHandle, type MicProblem } from "../audio/capture.ts";
 import { playSamples, unlockAudio } from "../audio/context.ts";
-import { speakLine, unlockSpeech } from "../audio/speak.ts";
+import { speakLine, unlockSpeech, warmLine } from "../audio/speak.ts";
 import { extractFeatures } from "../audio/features.ts";
 import { DEMO_BARKS, synthesizeDemo, type DemoBark } from "../audio/synthesize.ts";
 import { createClassifier } from "../classify/createClassifier.ts";
@@ -38,15 +38,16 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
     resultRef.current?.scrollIntoView({ block: "start" });
   }, [scanId]);
 
-  async function storeClip(samples: Float32Array, sampleRate: number, demo: boolean): Promise<void> {
+  async function storeClip(samples: Float32Array, sampleRate: number, demo: boolean): Promise<string> {
     const features = extractFeatures(samples, sampleRate);
     const calibration = library.activeDog?.calibration ?? emptyCalibration("medium");
     const result = classifier.classify(features, calibration);
-    speakLine(result.line);
+    warmLine(result.line);
     clipRef.current = { samples, sampleRate };
     const saved = await library.record({ features, result, demo, samples, sampleRate });
     setScanId(saved.id);
     setStatus(result.title);
+    return result.line;
   }
 
   function stopMic(): void {
@@ -72,6 +73,7 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
         setStatus("Reading that bark…");
         setBusy(true);
         void storeClip(samples, sampleRate, false)
+          .then((line) => speakLine(line))
           .catch(() => {
             setProblem("unknown");
             setPhase("error");
@@ -104,8 +106,10 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
       node.fftSize = 2048;
       setAnalyser(node);
       setLive(true);
-      void playSamples(samples, context.sampleRate, node);
-      await storeClip(samples, context.sampleRate, true);
+      const playback = playSamples(samples, context.sampleRate, node);
+      const line = await storeClip(samples, context.sampleRate, true);
+      await playback;
+      speakLine(line);
     } catch {
       setProblem("unknown");
       setPhase("error");
@@ -140,7 +144,7 @@ export function ListenScreen({ library }: { library: LibraryApi }) {
       <header className="flex items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-[2rem] leading-none text-ink">Bark Decoder</h1>
-          <p className="mt-2 text-sm text-ink-soft">Translated into English, with some attitude.</p>
+          <p className="mt-2 text-sm text-ink-soft">Translated into English, by a very sincere dog.</p>
         </div>
         <p className="max-w-28 rounded-full bg-surface px-3 py-2 text-right text-sm font-semibold leading-tight text-ink shadow-[0_6px_16px_rgba(44,33,24,0.05)]">
           {dogName}

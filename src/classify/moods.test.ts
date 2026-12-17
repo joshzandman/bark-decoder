@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { voiceFile } from "../audio/voiceClips.ts";
 import { BARK_MOODS } from "./types.ts";
 import { MOOD_COPY, translationFor } from "./moods.ts";
 
@@ -13,6 +14,14 @@ describe("translation lines", () => {
   it("says the same line for the same bark", () => {
     const features = { pitchHz: 610, cadencePerSec: 0, durationMs: 1140 };
     expect(translationFor("lonely", features)).toBe(translationFor("lonely", features));
+  });
+
+  it("has a recording for every line", () => {
+    for (const mood of BARK_MOODS) {
+      MOOD_COPY[mood].lines.forEach((line, index) => {
+        expect(voiceFile(line)).toBe(`${mood}-${index}.mp3`);
+      });
+    }
   });
 
   it("can say a different line when the bark changes", () => {

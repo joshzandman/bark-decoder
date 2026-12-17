@@ -39,5 +39,8 @@ export async function playSamples(
   source.buffer = buffer;
   if (analyser) source.connect(analyser);
   source.connect(context.destination);
-  source.start();
+  await new Promise<void>((resolve) => {
+    source.onended = () => resolve();
+    source.start();
+  });
 }
